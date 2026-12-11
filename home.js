@@ -52,7 +52,7 @@ function wait(ms){return new Promise(r=>setTimeout(r,ms))}
 function animateDraw(path,duration=700){return new Promise(resolve=>{const start=performance.now();function frame(now){const t=S((now-start)/duration);draw(path,t);if(t<.999)requestAnimationFrame(frame);else{draw(path,1);resolve()}}requestAnimationFrame(frame)})}
 function fadeTo(el,to,duration=500){return new Promise(resolve=>{const from=parseFloat(getComputedStyle(el).opacity)||0;const start=performance.now();function frame(now){const t=E(C((now-start)/duration));el.style.opacity=M(from,to,t);if(t<1)requestAnimationFrame(frame);else{el.style.opacity=to;resolve()}}requestAnimationFrame(frame)})}
 function fadeIn(el,duration=1200){return fadeTo(el,1,duration)}
-function revealQuestion(duration=2200,stagger=135){return new Promise(resolve=>{const start=performance.now();const letterDuration=1100;function frame(now){let finished=0;letters.forEach((el,i)=>{const local=C((now-start-i*stagger)/letterDuration);const t=E(local);el.style.opacity=t;if(local>=1)finished++});if(finished===letters.length||now-start>=duration){letters.forEach(el=>{el.style.opacity=1});resolve()}else requestAnimationFrame(frame)}requestAnimationFrame(frame)})}
+function revealQuestion(duration=2200,stagger=135,letterDuration=1100){return new Promise(resolve=>{const start=performance.now();function frame(now){let finished=0;letters.forEach((el,i)=>{const local=C((now-start-i*stagger)/letterDuration);const t=E(local);el.style.opacity=t;if(local>=1)finished++});if(finished===letters.length||now-start>=duration){letters.forEach(el=>{el.style.opacity=1});resolve()}else requestAnimationFrame(frame)}requestAnimationFrame(frame)})}
 function setSecondSceneLinksEnabled(enabled){
   nameEl.style.pointerEvents=enabled?'auto':'none';
   navLinks.forEach(a=>a.style.pointerEvents=enabled?'auto':'none');
@@ -123,27 +123,27 @@ async function playSequence(){
   sequenceRunning=true;
   interactionLocked=true;
   setSecondSceneLinksEnabled(false);
-  await snapToSecondScene(520);
+  await snapToSecondScene(400);
   const mobile=innerWidth<=760;
   alignAnswerToQuestion(mobile);
-  await wait(460);
-  await revealQuestion();
-  await wait(420);
-  await fadeTo(question,.60,520);
-  await wait(280);
-  await fadeIn(answer,1200);
-  await wait(620);
-  await animateDraw(commit,920);
-  await wait(460);
+  await wait(100);
+  await revealQuestion(1000, 55, 550);
+  await wait(100);
+  await fadeTo(question,.60,200);
+  await wait(100);
+  await fadeIn(answer,500);
+  await wait(100);
+  await animateDraw(commit,400);
+  await wait(100);
   for(let i=0;i<rewritePaths.length;i++){
-    await animateDraw(rewritePaths[i],980);
-    await wait(i===rewritePaths.length-1?560:500);
+    await animateDraw(rewritePaths[i],350);
+    await wait(i===rewritePaths.length-1?90:80);
   }
-  await Promise.all([fadeTo(question,1,620),fadeTo(answer,.72,620)]);
-  await wait(260);
-  await animateDraw(navMarks[0],520);
-  await wait(300);
-  await animateDraw(navMarks[1],520);
+  await Promise.all([fadeTo(question,1,300),fadeTo(answer,.72,300)]);
+  await wait(40);
+  await animateDraw(navMarks[0],150);
+  await wait(60);
+  await animateDraw(navMarks[1],150);
   sequencePlayed=true;
   sequenceRunning=false;
   interactionLocked=false;
