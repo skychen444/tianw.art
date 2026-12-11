@@ -135,8 +135,9 @@ async function playSequence(){
   await wait(100);
   await animateDraw(commit,400);
   await wait(100);
+  const rewriteDurations=[450,600,800];
   for(let i=0;i<rewritePaths.length;i++){
-    await animateDraw(rewritePaths[i],350);
+    await animateDraw(rewritePaths[i],rewriteDurations[i]);
     await wait(i===rewritePaths.length-1?90:80);
   }
   await Promise.all([fadeTo(question,1,300),fadeTo(answer,.72,300)]);
